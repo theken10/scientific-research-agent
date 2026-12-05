@@ -11,6 +11,10 @@ def is_relevant(hit: dict, gold: list[dict]) -> bool:
 
 def recall_at_k(hits: list[dict], gold: list[dict], k: int = 5) -> float:
     """Share of gold items that show up in the top k."""
+    if isinstance(k, bool) or not isinstance(k, int):
+        raise TypeError("k must be an integer")
+    if k < 0:
+        raise ValueError("k must be non-negative")
     if not gold:
         return 0.0
     top = hits[:k]
