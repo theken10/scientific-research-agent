@@ -8,16 +8,8 @@ import time
 from pathlib import Path
 
 from app.evaluation import metrics
+from app.evaluation.dataset import load
 from app.retrieval.hybrid import search
-
-
-def load(path):
-    rows = []
-    for line in Path(path).read_text().splitlines():
-        line = line.strip()
-        if line and not line.startswith("#"):
-            rows.append(json.loads(line))
-    return rows
 
 
 def main():
