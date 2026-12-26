@@ -38,6 +38,11 @@ def citation_precision(cited_sources: list[dict], gold: list[dict]) -> float | N
 
 
 def percentile(values: list[float], p: float) -> float:
+    """Return the nearest-rank percentile for p in the inclusive range [0, 100]."""
+    if isinstance(p, bool) or not isinstance(p, (int, float)) or not math.isfinite(p):
+        raise ValueError("p must be a finite number between 0 and 100")
+    if not 0 <= p <= 100:
+        raise ValueError("p must be between 0 and 100")
     if not values:
         return 0.0
     vals = sorted(values)
