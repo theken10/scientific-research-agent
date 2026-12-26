@@ -65,6 +65,18 @@ def test_percentile():
     assert metrics.percentile([], 95) == 0.0
 
 
+@pytest.mark.parametrize("p", [-0.1, 100.1, float("nan"), float("inf"), float("-inf"), True, "50"])
+def test_percentile_rejects_invalid_quantiles(p):
+    with pytest.raises(ValueError, match="p must"):
+        metrics.percentile([], p)
+
+
+def test_percentile_accepts_range_boundaries():
+    values = [10, 20, 30, 40, 50]
+    assert metrics.percentile(values, 0) == 10
+    assert metrics.percentile(values, 100) == 50
+
+
 def test_sentence_split_and_lexical():
     s = split_sentences("Graphs are used here [S1]. Another claim follows [S2].")
     assert len(s) == 2
