@@ -65,7 +65,7 @@ def test_percentile():
     assert metrics.percentile([], 95) == 0.0
 
 
-@pytest.mark.parametrize("p", [-0.1, 100.1, float("nan"), float("inf"), float("-inf"), True, "50"])
+@pytest.mark.parametrize("p", [-0.1, 100.1, 10**400, float("nan"), float("inf"), float("-inf"), True, "50"])
 def test_percentile_rejects_invalid_quantiles(p):
     with pytest.raises(ValueError, match="p must"):
         metrics.percentile([], p)
